@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="ja" data-theme="gelande-light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>KG1 部品カタログ</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap">
+<link rel="stylesheet" href="tokens.css"><link rel="stylesheet" href="components/bundle.css">
+<style>
+body{margin:0}
+.cat-top{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--rule);padding:12px 24px;display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center}
+.cat-top .kg1-name a{color:inherit;text-decoration:none}
+.cat-wrap{display:grid;grid-template-columns:200px minmax(0,1fr);gap:32px;max-width:1200px;margin:0 auto;padding:16px 24px 60px}
+.cat-toc{position:sticky;top:76px;align-self:start;display:flex;flex-direction:column;font-size:13px;max-height:calc(100vh - 100px);overflow:auto}
+.cat-toc a{color:var(--muted);text-decoration:none;padding:3px 0}.cat-toc a:hover{color:var(--ink)}
+.cat-g{font-size:12.5px;color:var(--muted);border-bottom:1px solid var(--ink);padding-bottom:6px;margin:36px 0 0}
+.cat-item{padding:18px 0;border-bottom:1px solid var(--line)}
+.cat-h{display:flex;gap:12px;align-items:baseline;margin-bottom:12px;flex-wrap:wrap}.cat-h b{font-size:15px}.cat-h span{color:var(--muted);font-size:12.5px}.cat-h a{margin-left:auto;font-size:12.5px;color:var(--accent)}
+@media(max-width:800px){.cat-wrap{grid-template-columns:1fr}.cat-toc{display:none}}
+</style></head>
+<body class="kg1">
+<div class="cat-top">
+ <div class="kg1-titlebar"><div class="kg1-mark" aria-hidden="true">G</div><div class="kg1-names"><div class="kg1-name"><a href="./">KG1</a> 部品カタログ</div><div class="kg1-sub">27 部品<span class="kg1-vs"></span>v0.1</div></div></div>
+ <div class="kg1-seg" id="th" role="radiogroup" aria-label="題材"><button role="radio" aria-checked="true" data-s="gelande">ゲレンデ</button><button role="radio" aria-checked="false" data-s="clinic">診療</button><button role="radio" aria-checked="false" data-s="tsucho">通帳</button></div>
+ <div class="kg1-seg" id="md" role="radiogroup" aria-label="明暗"><button role="radio" aria-checked="true" data-m="light">明</button><button role="radio" aria-checked="false" data-m="dark">暗</button></div>
+</div>
+<div class="cat-wrap"><nav class="cat-toc" aria-label="部品"><a href="#Button">Button</a><a href="#Segmented">Segmented</a><a href="#PlayBar">PlayBar</a><a href="#NavRail">NavRail</a><a href="#TabBar">TabBar</a><a href="#Tabs">Tabs</a><a href="#TitleBar">TitleBar</a><a href="#StatStrip">StatStrip</a><a href="#CategoryLegend">CategoryLegend</a><a href="#Viewer">Viewer</a><a href="#HUD3D">HUD3D</a><a href="#KpiCard">KpiCard</a><a href="#Meter">Meter</a><a href="#Chip">Chip</a><a href="#KeyValue">KeyValue</a><a href="#Ledger">Ledger</a><a href="#Chart">Chart</a><a href="#Log">Log</a><a href="#SectionHeading">SectionHeading</a><a href="#TodoItem">TodoItem</a><a href="#SliderRow">SliderRow</a><a href="#FacilityRow">FacilityRow</a><a href="#Sheet">Sheet</a><a href="#Toast">Toast</a><a href="#Field">Field</a><a href="#PickCard">PickCard</a><a href="#StartScreen">StartScreen</a></nav><main><h2 class="cat-g">操作 / Actions</h2>
+<section class="cat-item" id="Button"><div class="cat-h"><b>Button</b><span>墨・要対応・枠だけの 3 種</span><a href="components/Button/README.md">説明</a></div><div class="cat-body"><div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+ <button class="kg1-btn is-primary">施設を建てる</button>
+ <button class="kg1-btn">あとで決める</button>
+ <button class="kg1-btn is-sig">造雪機を動かす</button>
+ <button class="kg1-btn is-quiet">詳しく</button>
+ <button class="kg1-btn" disabled>資金が足りない</button>
+</div>
+<div style="margin-top:14px"><button class="kg1-btn is-cta">第1シーズンを開幕する（12/1）</button></div></div></section>
+<section class="cat-item" id="Segmented"><div class="cat-h"><b>Segmented</b><span>難易度・速度・表示の切り替え</span><a href="components/Segmented/README.md">説明</a></div><div class="cat-body"><div style="display:flex;flex-direction:column;gap:10px;max-width:460px">
+ <div class="kg1-seg is-wide" role="radiogroup" aria-label="難易度"><button role="radio" aria-checked="false">やさしい</button><button role="radio" aria-checked="true">ふつう</button><button role="radio" aria-checked="false">むずかしい</button><button role="radio" aria-checked="false">リアル</button></div>
+ <div class="kg1-seg" aria-label="速さ"><button aria-pressed="true" class="kg1-num">×1</button><button aria-pressed="false" class="kg1-num">×2</button><button aria-pressed="false" class="kg1-num">×4</button></div>
+</div></div></section>
+<section class="cat-item" id="PlayBar"><div class="cat-h"><b>PlayBar</b><span>情景に重ねる再生の帯</span><a href="components/PlayBar/README.md">説明</a></div><div class="cat-body"><div style="background:linear-gradient(#9fc3dd,#dfeaf1);padding:24px;border-radius:10px;display:flex;justify-content:center">
+ <div class="kg1-play" aria-label="時間の進め方">
+  <button class="kg1-btn is-primary">一時停止</button>
+  <div class="kg1-seg"><button aria-pressed="false">×1</button><button aria-pressed="true">×2</button><button aria-pressed="false">×4</button></div>
+  <span class="kg1-date">12/14(日)</span>
+ </div>
+</div></div></section>
+<h2 class="cat-g">移動 / Navigation</h2>
+<section class="cat-item" id="NavRail"><div class="cat-h"><b>NavRail</b><span>PC の左のナビ（920px 以上）</span><a href="components/NavRail/README.md">説明</a></div><div class="cat-body"><nav class="kg1-nav is-rail" aria-label="画面"><button aria-selected="true"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 13a6.5 6.5 0 1 1 13 0"/><path d="M10 13l3-4"/><circle cx="10" cy="13" r="1"/></svg><span>運営</span></button><button aria-selected="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 9.5 10 4l6.5 5.5"/><path d="M5 8.5V16h10V8.5"/><path d="M8.5 16v-4h3v4"/></svg><span>施設</span></button><button aria-selected="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2.5 16 8 7l3 4.5 2-3 4.5 7.5z"/><path d="M7 9.5l1 1 1-1"/></svg><span>経営</span></button><button aria-selected="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16V11"/><path d="M8 16V6"/><path d="M12 16V9"/><path d="M16 16V4"/></svg><span>収支</span></button><button aria-selected="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3.5h7l3 3V16.5H5z"/><path d="M12 3.5v3h3"/><path d="M7.5 10h5M7.5 13h5"/></svg><span>記録</span></button></nav></div></section>
+<section class="cat-item" id="TabBar"><div class="cat-h"><b>TabBar</b><span>スマホの下のタブ（919px 以下）</span><a href="components/TabBar/README.md">説明</a></div><div class="cat-body"><div style="max-width:390px;border:1px solid var(--line)"><nav class="kg1-nav is-bar" aria-label="画面"><button aria-selected="true"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 13a6.5 6.5 0 1 1 13 0"/><path d="M10 13l3-4"/><circle cx="10" cy="13" r="1"/></svg><span>運営</span></button><button aria-selected="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 9.5 10 4l6.5 5.5"/><path d="M5 8.5V16h10V8.5"/><path d="M8.5 16v-4h3v4"/></svg><span>施設</span></button><button aria-selected="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2.5 16 8 7l3 4.5 2-3 4.5 7.5z"/><path d="M7 9.5l1 1 1-1"/></svg><span>経営</span></button><button aria-selected="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16V11"/><path d="M8 16V6"/><path d="M12 16V9"/><path d="M16 16V4"/></svg><span>収支</span></button><button aria-selected="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3.5h7l3 3V16.5H5z"/><path d="M12 3.5v3h3"/><path d="M7.5 10h5M7.5 13h5"/></svg><span>記録</span></button></nav></div></div></section>
+<section class="cat-item" id="Tabs"><div class="cat-h"><b>Tabs</b><span>パネルの中のタブとサブタブ</span><a href="components/Tabs/README.md">説明</a></div><div class="cat-body"><div class="kg1-tabs" role="tablist"><button role="tab" aria-selected="true">価格・営業</button><button role="tab" aria-selected="false">施策・資金</button><button role="tab" aria-selected="false">研究</button></div>
+<div class="kg1-subtabs" role="tablist" style="margin-top:10px"><button role="tab" aria-selected="true">料金</button><button role="tab" aria-selected="false">レンタル</button><button role="tab" aria-selected="false">食事</button><button role="tab" aria-selected="false">駐車場</button></div></div></section>
+<h2 class="cat-g">上部 / Header</h2>
+<section class="cat-item" id="TitleBar"><div class="cat-h"><b>TitleBar</b><span>記章・名前・状況の 1 行</span><a href="components/TitleBar/README.md">説明</a></div><div class="cat-body"><div class="kg1-titlebar">
+ <div class="kg1-mark" aria-hidden="true">雪</div>
+ <div class="kg1-names"><div class="kg1-name">白嶺スノーパーク</div><div class="kg1-sub">第1期<span class="kg1-vs"></span>ローカルゲレンデ<span class="kg1-vs"></span>長野・北信</div></div>
+ <button class="kg1-btn">メニュー</button>
+</div></div></section>
+<section class="cat-item" id="StatStrip"><div class="cat-h"><b>StatStrip</b><span>主要な指標を 1 本の帯に</span><a href="components/StatStrip/README.md">説明</a></div><div class="cat-body"><div class="kg1-stats">
+ <div class="kg1-tile"><div class="k">資金</div><div class="v is-hero">6,000万円</div><div class="d">借入なし</div></div>
+ <div class="kg1-tile"><div class="k">評判</div><div class="v">35<span class="kg1-stars" aria-label="5 段階の 2">★★☆☆☆</span></div><div class="d">目標 52</div></div>
+ <div class="kg1-tile"><div class="k">来場者</div><div class="v">1,284人</div><div class="d is-up">＋112（前日比）</div></div>
+ <div class="kg1-tile"><div class="k">積雪</div><div class="v">22cm</div><div class="d is-dn">−4（前日比）</div></div>
+</div></div></section>
+<section class="cat-item" id="CategoryLegend"><div class="cat-h"><b>CategoryLegend</b><span>題材の分類を色と形の組で</span><a href="components/CategoryLegend/README.md">説明</a></div><div class="cat-body"><div class="kg1-legend"><span class="lb">コース</span><span class="kg1-cat c1">初級 3</span><span class="kg1-cat c2">中級 2</span><span class="kg1-cat c3">上級 1</span></div></div></section>
+<h2 class="cat-g">情景 / Scene</h2>
+<section class="cat-item" id="Viewer"><div class="cat-h"><b>Viewer</b><span>情景の枠・バッジ・ひと言</span><a href="components/Viewer/README.md">説明</a></div><div class="cat-body"><div class="kg1-viewer" style="max-width:720px">
+ <svg class="kg1-scene" viewBox="0 0 800 400" preserveAspectRatio="xMidYMid slice" role="img" aria-label="雪山の情景">
+<defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fc3dd"/><stop offset="1" stop-color="#dfeaf1"/></linearGradient></defs>
+<rect width="800" height="400" fill="url(#sk)"/>
+<path d="M0 270 L140 170 L230 220 L330 120 L420 200 L520 90 L640 210 L800 150 V400 H0Z" fill="#c9d8e3"/>
+<path d="M120 400 L400 60 L700 400Z" fill="#f4f7f9"/>
+<path d="M400 60 L470 150 L440 160 L500 260 L470 270 L540 400 H700Z" fill="#dbe5ec"/>
+<path d="M400 70 C380 160 330 250 250 400" stroke="#2a9d63" stroke-width="7" fill="none" opacity=".55"/>
+<path d="M402 70 C420 170 400 270 430 400" stroke="#d33a3a" stroke-width="7" fill="none" opacity=".55"/>
+<path d="M398 66 L330 400" stroke="#14202a" stroke-width="1.6" stroke-dasharray="5 6"/>
+<g fill="#2b4a3e"><path d="M150 330 l9 -26 l9 26z"/><path d="M170 345 l9 -26 l9 26z"/><path d="M560 330 l9 -26 l9 26z"/><path d="M585 350 l9 -26 l9 26z"/><path d="M610 335 l9 -26 l9 26z"/><path d="M90 360 l9 -26 l9 26z"/><path d="M640 365 l9 -26 l9 26z"/><path d="M200 370 l9 -26 l9 26z"/><path d="M520 372 l9 -26 l9 26z"/></g>
+<rect x="300" y="345" width="70" height="30" fill="#7a3b2e"/><path d="M294 347 L335 325 L376 347Z" fill="#f4f7f9"/>
+</svg>
+ <div class="kg1-badge is-l">12/14(日)<span class="kg1-vs"></span><span class="tg">大雪注意報</span></div>
+ <div class="kg1-badge is-r">営業中<span class="kg1-vs"></span><span class="mu">コース 6本</span></div>
+ <div class="kg1-scene-msg">午後から混み始めた ・ 第2リフトに 20分待ち</div>
+ <div class="kg1-tools"><button class="kg1-overbtn">2Dで表示</button><button class="kg1-overbtn">拡大</button></div>
+</div></div></section>
+<section class="cat-item" id="HUD3D"><div class="cat-h"><b>HUD3D</b><span>PC 版 3D の視点・案内・すりガラス</span><a href="components/HUD3D/README.md">説明</a></div><div class="cat-body"><div class="kg1-viewer" style="max-width:720px">
+ <svg class="kg1-scene" viewBox="0 0 800 400" preserveAspectRatio="xMidYMid slice" role="img" aria-label="雪山の情景">
+<defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fc3dd"/><stop offset="1" stop-color="#dfeaf1"/></linearGradient></defs>
+<rect width="800" height="400" fill="url(#sk)"/>
+<path d="M0 270 L140 170 L230 220 L330 120 L420 200 L520 90 L640 210 L800 150 V400 H0Z" fill="#c9d8e3"/>
+<path d="M120 400 L400 60 L700 400Z" fill="#f4f7f9"/>
+<path d="M400 60 L470 150 L440 160 L500 260 L470 270 L540 400 H700Z" fill="#dbe5ec"/>
+<path d="M400 70 C380 160 330 250 250 400" stroke="#2a9d63" stroke-width="7" fill="none" opacity=".55"/>
+<path d="M402 70 C420 170 400 270 430 400" stroke="#d33a3a" stroke-width="7" fill="none" opacity=".55"/>
+<path d="M398 66 L330 400" stroke="#14202a" stroke-width="1.6" stroke-dasharray="5 6"/>
+<g fill="#2b4a3e"><path d="M150 330 l9 -26 l9 26z"/><path d="M170 345 l9 -26 l9 26z"/><path d="M560 330 l9 -26 l9 26z"/><path d="M585 350 l9 -26 l9 26z"/><path d="M610 335 l9 -26 l9 26z"/><path d="M90 360 l9 -26 l9 26z"/><path d="M640 365 l9 -26 l9 26z"/><path d="M200 370 l9 -26 l9 26z"/><path d="M520 372 l9 -26 l9 26z"/></g>
+<rect x="300" y="345" width="70" height="30" fill="#7a3b2e"/><path d="M294 347 L335 325 L376 347Z" fill="#f4f7f9"/>
+</svg>
+ <div class="kg1-camseg" role="group" aria-label="視点"><button aria-pressed="false">眺め</button><button aria-pressed="true">全体</button><button aria-pressed="false">ふもと</button><button aria-pressed="false">リフト</button><button aria-pressed="false">山頂</button><button aria-pressed="false">巡る</button></div>
+ <div class="kg1-hint3d"><b>ドラッグ</b>で回す ・ <b>ホイール</b>で寄る ・ <b>W A S D</b>で動く</div>
+ <div class="kg1-glass" style="position:absolute;z-index:3;left:12px;bottom:12px;max-width:240px"><div class="t-label kg1-muted">第2リフト</div><div class="n-tile">待ち 20分</div><div class="kg1-meter is-bad" style="margin-top:6px"><i style="width:86%"></i></div></div>
+</div></div></section>
+<h2 class="cat-g">数字 / Data</h2>
+<section class="cat-item" id="KpiCard"><div class="cat-h"><b>KpiCard</b><span>値・単位・補足・小さな推移</span><a href="components/KpiCard/README.md">説明</a></div><div class="cat-body"><div class="kg1-kpis is-4">
+ <div class="kg1-kpi is-neg"><div class="kl">前日の利益</div><div class="kv">−38<small>万円</small></div><div class="ks kg1-dn">▼ 赤字 2 日目</div></div>
+ <div class="kg1-kpi"><div class="kl">来場者</div><div class="kv">1,284<small>人</small></div><svg class="kg1-spark" viewBox="0 0 100 28" preserveAspectRatio="none"><polygon points="0,28 0,20 15,18 30,22 45,12 60,14 75,8 90,10 100,4 100,28"/><polyline points="0,20 15,18 30,22 45,12 60,14 75,8 90,10 100,4"/></svg></div>
+ <div class="kg1-kpi"><div class="kl">資金</div><div class="kv">6,000<small>万円</small></div><div class="ks">借入なし</div></div>
+ <div class="kg1-kpi"><div class="kl">輸送力の使用率</div><div class="kv">86<small>%</small></div><div class="kg1-gauge"><i class="is-full" style="width:86%"></i><b style="right:0"></b></div><div class="ks">100% で満員</div></div>
+</div></div></section>
+<section class="cat-item" id="Meter"><div class="cat-h"><b>Meter</b><span>進み具合・目盛り・段階</span><a href="components/Meter/README.md">説明</a></div><div class="cat-body"><div style="display:flex;flex-direction:column;gap:14px;max-width:420px">
+ <div><div class="kg1-small">シーズンの目標（来場 3 万人）</div><div class="kg1-meter" style="margin-top:4px"><i style="width:42%"></i></div></div>
+ <div><div class="kg1-small">達成</div><div class="kg1-meter is-good" style="margin-top:4px"><i style="width:100%"></i></div></div>
+ <div><div class="kg1-small">リフトの混み具合（印は目標の 80%）</div><div class="kg1-gauge"><i style="width:64%"></i><b style="left:80%"></b></div></div>
+ <div class="kg1-small">山の規模 <span class="kg1-pips" aria-label="5 段階の 4"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></div>
+</div></div></section>
+<section class="cat-item" id="Chip"><div class="cat-h"><b>Chip</b><span>小さな値の札</span><a href="components/Chip/README.md">説明</a></div><div class="cat-body"><div class="kg1-chips"><span class="kg1-chip">気温 <b>−6.5℃</b></span><span class="kg1-chip">新雪 <b>18cm</b></span><span class="kg1-chip">風 <b>4m/s</b></span><span class="kg1-chip is-sig">検査まで 3 日</span></div></div></section>
+<section class="cat-item" id="KeyValue"><div class="cat-h"><b>KeyValue</b><span>ラベルと値の格子</span><a href="components/KeyValue/README.md">説明</a></div><div class="cat-body"><dl class="kg1-kv">
+ <div><dt>1日券（昼）</dt><dd>5,500円</dd></div><div><dt>客単価</dt><dd>7,820円</dd></div><div><dt>外国客の割合</dt><dd>18%</dd></div><div><dt>満足度</dt><dd>72</dd></div>
+</dl></div></section>
+<section class="cat-item" id="Ledger"><div class="cat-h"><b>Ledger</b><span>収支表（右寄せ・等幅・合計に太線）</span><a href="components/Ledger/README.md">説明</a></div><div class="cat-body"><table class="kg1-ledger" style="max-width:480px">
+ <caption>12月の収支（万円）</caption>
+ <thead><tr><th>項目</th><th>今月</th><th>前年</th></tr></thead>
+ <tbody>
+  <tr><td>リフト券</td><td>2,140</td><td>1,980</td></tr>
+  <tr class="is-sub"><td>うち外国客</td><td>410</td><td>290</td></tr>
+  <tr><td>レンタル・食事</td><td>880</td><td>860</td></tr>
+  <tr><td>人件費</td><td class="is-neg">−1,620</td><td>−1,540</td></tr>
+  <tr><td>索道の維持</td><td class="is-neg">−540</td><td>−520</td></tr>
+  <tr class="is-total"><td>営業利益</td><td class="is-pos">＋860</td><td>＋780</td></tr>
+ </tbody>
+</table></div></section>
+<section class="cat-item" id="Chart"><div class="cat-h"><b>Chart</b><span>棒と線の簡易グラフ（SVG）</span><a href="components/Chart/README.md">説明</a></div><div class="cat-body"><svg class="kg1-chart" viewBox="0 0 420 150" role="img" aria-label="12月の日ごとの来場者と利益" style="max-width:520px">
+ <line class="ax" x1="30" y1="20" x2="410" y2="20"/><line class="ax" x1="30" y1="70" x2="410" y2="70"/>
+ <line class="zero" x1="30" y1="120" x2="410" y2="120"/>
+ <text x="24" y="124" text-anchor="end">0</text><text x="24" y="74" text-anchor="end">1千</text><text x="24" y="24" text-anchor="end">2千</text>
+ <rect class="bar" x="36" y="80" width="16" height="40"/><rect class="bar" x="61" y="68" width="16" height="52"/><rect class="bar" x="86" y="72" width="16" height="48"/><rect class="bar" x="111" y="50" width="16" height="70"/><rect class="bar" x="136" y="25" width="16" height="95"/><rect class="bar" x="161" y="32" width="16" height="88"/><rect class="bar" x="186" y="60" width="16" height="60"/><rect class="bar" x="211" y="65" width="16" height="55"/><rect class="bar" x="236" y="48" width="16" height="72"/><rect class="bar" x="261" y="22" width="16" height="98"/><rect class="bar" x="286" y="30" width="16" height="90"/><rect class="bar" x="311" y="56" width="16" height="64"/><rect class="bar" x="336" y="62" width="16" height="58"/><rect class="bar" x="361" y="40" width="16" height="80"/><rect class="bar" x="386" y="20" width="16" height="100"/>
+ <polyline class="ln" points="44,96 69,92 94,95 119,84 144,70 169,74 194,88 219,90 244,80 269,66 294,70 319,86 344,88 369,76 394,62"/>
+ <circle class="mk" cx="269" cy="66" r="3.5"/>
+ <text x="44" y="140">1</text><text x="194" y="140">7</text><text x="394" y="140" text-anchor="end">15日</text>
+</svg>
+<div class="kg1-chart-legend"><span><i class="is-bar"></i>来場者</span><span><i></i>利益</span></div></div></section>
+<section class="cat-item" id="Log"><div class="cat-h"><b>Log</b><span>日付つきの出来事の記録</span><a href="components/Log/README.md">説明</a></div><div class="cat-body"><ul class="kg1-log" style="max-width:520px">
+ <li class="is-event"><span class="dd">12/14</span><span class="t">大雪注意報。夜のうちに 40cm 積もった</span></li>
+ <li class="is-good"><span class="dd">12/13</span><span class="t">週末の来場が 1,500人を超えた</span></li>
+ <li class="is-bad"><span class="dd">12/12</span><span class="t">第1リフトが強風で 2 時間止まった</span></li>
+ <li><span class="dd">12/11</span><span class="t">レンタルの在庫を 40 組足した</span></li>
+</ul></div></section>
+<h2 class="cat-g">パネル / Panel</h2>
+<section class="cat-item" id="SectionHeading"><div class="cat-h"><b>SectionHeading</b><span>区切りの小見出しと台帳の行</span><a href="components/SectionHeading/README.md">説明</a></div><div class="cat-body"><div style="max-width:480px">
+ <h3 class="kg1-h">今日のひと手<span class="aside">3 件</span></h3>
+ <div class="kg1-row">枠で囲まず、罫線で区切って読ませる。</div>
+ <div class="kg1-row">行どうしの線は line、見出しの下は墨（ink）。</div>
+</div></div></section>
+<section class="cat-item" id="TodoItem"><div class="cat-h"><b>TodoItem</b><span>今日やること（要対応の色）</span><a href="components/TodoItem/README.md">説明</a></div><div class="cat-body"><div class="kg1-todo" style="max-width:520px">
+ <div class="td"><span>積雪が 20cm を切った。造雪機を動かすと 3 日で戻る</span><button class="kg1-btn is-sig">造雪する</button></div>
+ <div class="td"><span>第2リフトの法定検査まで 3 日</span><button class="kg1-btn">予約する</button></div>
+ <div class="td is-done"><span>レンタルの在庫を揃える</span><button class="kg1-btn" disabled>済み</button></div>
+</div></div></section>
+<section class="cat-item" id="SliderRow"><div class="cat-h"><b>SliderRow</b><span>値の調整と、その影響の説明</span><a href="components/SliderRow/README.md">説明</a></div><div class="cat-body"><div class="kg1-slider" style="max-width:420px">
+ <div class="top"><label for="p1">1日券（昼）</label><output for="p1">5,500円</output></div>
+ <input id="p1" type="range" min="3000" max="9000" step="100" value="5500">
+ <div class="hint">基準 5,500円 ・ 集客 100% ・ 満足度 ＋0</div>
+</div></div></section>
+<section class="cat-item" id="FacilityRow"><div class="cat-h"><b>FacilityRow</b><span>施設の記章・段階・効果・購入</span><a href="components/FacilityRow/README.md">説明</a></div><div class="cat-body"><div style="max-width:520px">
+ <div class="kg1-fac"><div class="bd" aria-hidden="true">索</div><div class="nm">第2リフト<span class="lv">Lv 2</span><span class="kg1-pips" aria-label="5 段階の 2"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></div><div class="ef">輸送力 <b>1,200人/時</b> ・ 設置 12年</div><div class="buy"><button class="kg1-btn is-primary">増強</button><small>1億2,000万円</small></div></div>
+ <div class="kg1-fac"><div class="bd" aria-hidden="true">灯</div><div class="nm">ナイター照明<span class="lv">未設置</span></div><div class="ef">夜の来場 <b>＋12%</b> ・ 電気代 <b>月 80万円</b></div><div class="buy"><button class="kg1-btn">建てる</button><small>3,500万円</small></div></div>
+</div></div></section>
+<h2 class="cat-g">対話 / Dialogs</h2>
+<section class="cat-item" id="Sheet"><div class="cat-h"><b>Sheet</b><span>出来事と選択肢（スマホは下から、PC は中央）</span><a href="components/Sheet/README.md">説明</a></div><div class="cat-body"><div style="position:relative;background:var(--scrim);padding:20px;border-radius:8px;display:grid;justify-items:center">
+ <div class="kg1-sheet" role="dialog" aria-labelledby="sh1" style="border-radius:var(--radius-sheet)">
+  <div class="eyebrow is-sig">12/14(日) の出来事</div>
+  <h2 id="sh1">大雪で第1リフトの点検が必要になった</h2>
+  <p class="lead">夜のうちに 40cm 積もった。点検に半日かかる。</p>
+  <div class="kg1-choices">
+   <button class="kg1-choice"><b>朝から止めて点検する</b><span>午前の売上が減る（<span class="cost">−60万円</span>）。安全の評判 ＋2</span></button>
+   <button class="kg1-choice"><b>昼まで動かし、昼休みに点検する</b><span>売上は保てるが、止まる確率が少し上がる</span></button>
+   <button class="kg1-choice" disabled><b>業者に急ぎで頼む</b><span>資金が足りない（<span class="cost">180万円</span>）</span></button>
+  </div>
+ </div>
+</div></div></section>
+<section class="cat-item" id="Toast"><div class="cat-h"><b>Toast</b><span>短い知らせ（自動で消える）</span><a href="components/Toast/README.md">説明</a></div><div class="cat-body"><div style="position:relative;height:60px"><div class="kg1-toast" role="status" style="position:absolute;bottom:8px">第2リフトを増強した</div></div></div></section>
+<h2 class="cat-g">開始 / Start</h2>
+<section class="cat-item" id="Field"><div class="cat-h"><b>Field</b><span>名前の入力</span><a href="components/Field/README.md">説明</a></div><div class="cat-body"><div class="kg1-field" style="max-width:400px"><label for="f1">スキー場の名前</label><input id="f1" type="text" value="白嶺スノーパーク"><div class="hint">あとから変えられない</div></div></div></section>
+<section class="cat-item" id="PickCard"><div class="cat-h"><b>PickCard</b><span>初期条件を選ぶカード</span><a href="components/PickCard/README.md">説明</a></div><div class="cat-body"><div class="kg1-picks" role="radiogroup" aria-label="立地" style="max-width:640px">
+ <button class="kg1-pick" role="radio" aria-checked="true"><div class="t1"><b>北信・野沢</b><span>バランス型・温泉</span></div><div class="t2">標準的な雪と客足。温泉街で泊まり客が付きやすい。はじめてならここから。</div><div class="t3"><span>規模 <span class="kg1-pips"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></span><span>雪 <span class="kg1-pips"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></span><span class="amt">6,000万円</span></div></button>
+ <button class="kg1-pick" role="radio" aria-checked="false"><div class="t1"><b>ニセコ</b><span>豪雪・外国客多</span></div><div class="t2">世界有数のパウダー。外国人客が多く価格に寛容だが、遠く物価も高い。</div><div class="t3"><span>規模 <span class="kg1-pips"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></span><span>雪 <span class="kg1-pips"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></span><span class="amt">6,500万円</span></div></button>
+</div></div></section>
+<section class="cat-item" id="StartScreen"><div class="cat-h"><b>StartScreen</b><span>題名・稜線・選んだ条件のまとめ</span><a href="components/StartScreen/README.md">説明</a></div><div class="cat-body"><div style="max-width:400px;display:flex;flex-direction:column;gap:14px">
+ <div><svg viewBox="0 0 400 28" preserveAspectRatio="none" style="display:block;width:100%;height:28px;stroke:var(--muted);fill:none;stroke-width:1.2"><path d="M0 20 L30 14 L52 18 L80 8 L110 12 L140 5 L170 15 L200 10 L235 16 L260 7 L300 12 L330 6 L360 14 L400 9"/></svg>
+ <h1 class="t-title" style="margin:6px 0 8px">ゲレンデ支配人</h1>
+ <p class="kg1-muted" style="line-height:1.75">雪と天気と人の流れを読みながら、小さなスキー場を育てる。</p></div>
+ <div class="kg1-karte"><div class="k-h"><b>北信・野沢</b><span>バランス型・温泉</span></div>
+  <div class="k-c"><span>初期資金</span><b>6,000<small style="font-size:13px">万円</small></b></div></div>
+ <button class="kg1-btn is-primary is-wide">開業準備にとりかかる</button>
+</div></div></section></main></div>
+<script>
+var s="gelande",m=(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");
+function ap(){document.documentElement.setAttribute("data-theme",s+"-"+m);
+document.querySelectorAll("#th button").forEach(function(b){b.setAttribute("aria-checked",String(b.dataset.s===s))});
+document.querySelectorAll("#md button").forEach(function(b){b.setAttribute("aria-checked",String(b.dataset.m===m))});}
+document.querySelectorAll("#th button").forEach(function(b){b.onclick=function(){s=b.dataset.s;ap()}});
+document.querySelectorAll("#md button").forEach(function(b){b.onclick=function(){m=b.dataset.m;ap()}});
+ap();
+</script>
+</body></html>

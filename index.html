@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="ja" data-kg1="gelande">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>KG1 ゲーム用デザイン標準 — 見本の画面</title>
+<meta name="description" content="KG1：単一 HTML のゲームと PC 版 3D の画面表示のためのデザイン標準。題材ごとに色を差し替えて使う。">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="components/bundle.css">
+<style>
+  html, body { margin: 0; }
+  .demo-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; padding: 8px 16px; background: var(--surface2); border-bottom: 1px solid var(--rule); font-size: 12.5px; }
+  .demo-bar b { font-weight: 700; }
+  .demo-bar a { color: var(--accent); font-weight: 700; }
+  .demo-bar .kg1-seg button { min-height: 32px; font-size: 12.5px; padding: 0 10px; }
+  .demo-bar .sp { flex: 1; }
+  .stack { display: flex; flex-direction: column; gap: 4px; }
+  @media (min-width: 1100px) { .kg1-shell { height: calc(100dvh - 49px); } }
+  @media (max-width: 599px) { .demo-bar .lbl { display: none; } }
+</style>
+</head>
+<body class="kg1">
+<div class="demo-bar" role="region" aria-label="見本の設定">
+  <b>KG1 見本</b>
+  <span class="lbl">題材</span>
+  <div class="kg1-seg" id="subj" role="radiogroup" aria-label="題材">
+    <button role="radio" aria-checked="true" data-s="gelande">ゲレンデ</button>
+    <button role="radio" aria-checked="false" data-s="clinic">診療</button>
+    <button role="radio" aria-checked="false" data-s="tsucho">通帳</button>
+  </div>
+  <span class="lbl">明暗</span>
+  <div class="kg1-seg" id="mode" role="radiogroup" aria-label="明暗">
+    <button role="radio" aria-checked="true" data-m="auto">自動</button>
+    <button role="radio" aria-checked="false" data-m="light">明</button>
+    <button role="radio" aria-checked="false" data-m="dark">暗</button>
+  </div>
+  <span class="sp"></span>
+  <a href="catalog.html">部品カタログ</a>
+  <a href="https://github.com/kami2news/kg1-game-design">GitHub</a>
+</div>
+
+<div class="kg1-shell" id="app">
+  <header>
+    <div class="kg1-titlebar">
+      <div class="kg1-mark" aria-hidden="true" id="mark"></div>
+      <div class="kg1-names"><div class="kg1-name" id="name"></div><div class="kg1-sub" id="sub"></div></div>
+      <button class="kg1-btn" id="menuBtn">メニュー</button>
+    </div>
+    <div class="stack">
+      <div class="kg1-stats" id="stats"></div>
+      <div class="kg1-legend" id="legend" style="margin-top:6px"></div>
+    </div>
+  </header>
+
+  <nav class="kg1-nav is-rail" id="rail" aria-label="画面"></nav>
+
+  <div class="kg1-viewer" id="viewer">
+    <div class="kg1-scene" id="scene"></div>
+    <div class="kg1-badge is-l" id="bl"></div>
+    <div class="kg1-badge is-r" id="br"></div>
+    <div class="kg1-scene-msg" id="msg"></div>
+    <div class="kg1-tools"><button class="kg1-overbtn" id="bigBtn" aria-pressed="false">拡大</button></div>
+  </div>
+
+  <div class="kg1-controls">
+    <div class="kg1-play" aria-label="時間の進め方">
+      <button class="kg1-btn is-primary" id="playBtn">再生</button>
+      <div class="kg1-seg" id="speed"><button aria-pressed="true">×1</button><button aria-pressed="false">×2</button><button aria-pressed="false">×4</button></div>
+      <span class="kg1-date" id="date"></span>
+    </div>
+  </div>
+
+  <section class="kg1-dash" aria-label="状況">
+    <div class="kg1-kpis is-4" id="kpis" style="margin-top:12px"></div>
+    <h3 class="kg1-h">今日のひと手<span class="aside" id="todoN"></span></h3>
+    <div class="kg1-todo" id="todo"></div>
+    <h3 class="kg1-h" id="chartH"></h3>
+    <div id="chart"></div>
+    <h3 class="kg1-h">記録</h3>
+    <ul class="kg1-log" id="log"></ul>
+  </section>
+
+  <aside class="kg1-panel" aria-label="操作">
+    <div class="kg1-tabs" id="ptabs"></div>
+    <div id="pbody"></div>
+    <h3 class="kg1-h" id="ledH"></h3>
+    <table class="kg1-ledger" id="ledger"></table>
+  </aside>
+
+  <nav class="kg1-nav is-bar" id="bar" aria-label="画面"></nav>
+</div>
+
+<div class="kg1-overlay" id="ov" hidden>
+  <div class="kg1-sheet" aria-labelledby="evH">
+    <div class="eyebrow is-sig" id="evE"></div>
+    <h2 id="evH"></h2>
+    <p class="lead" id="evL"></p>
+    <div class="kg1-choices" id="evC"></div>
+  </div>
+</div>
+
+<script src="components/bundle.js"></script>
+<script>
+(function () {
+  "use strict";
+  var $ = function (id) { return document.getElementById(id); };
+  var tree = function (x, y, c) { return '<path d="M' + x + ' ' + y + ' l9 -26 l9 26z" fill="' + c + '"/>'; };
+
+  var SCENES = {
+    gelande: '<svg viewBox="0 0 800 400" preserveAspectRatio="xMidYMid slice" role="img" aria-label="雪山とコース"><defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fc3dd"/><stop offset="1" stop-color="#e3edf3"/></linearGradient></defs><rect width="800" height="400" fill="url(#g1)"/><path d="M0 270 L140 170 L230 220 L330 120 L420 200 L520 90 L640 210 L800 150 V400 H0Z" fill="#c9d8e3"/><path d="M120 400 L400 60 L700 400Z" fill="#f4f7f9"/><path d="M400 60 L470 150 L440 160 L500 260 L470 270 L540 400 H700Z" fill="#dbe5ec"/><path d="M400 70 C380 160 330 250 250 400" stroke="#2a9d63" stroke-width="7" fill="none" opacity=".55"/><path d="M402 70 C420 170 400 270 430 400" stroke="#d33a3a" stroke-width="7" fill="none" opacity=".55"/><path d="M398 66 L330 400" stroke="#14202a" stroke-width="1.6" stroke-dasharray="5 6"/>' + [[150,330],[170,345],[560,330],[585,350],[610,335],[90,360],[640,365],[200,370],[520,372]].map(function (p) { return tree(p[0], p[1], "#2b4a3e"); }).join("") + '<rect x="300" y="345" width="70" height="30" fill="#7a3b2e"/><path d="M294 347 L335 325 L376 347Z" fill="#f4f7f9"/></svg>',
+    clinic: '<svg viewBox="0 0 800 400" preserveAspectRatio="xMidYMid slice" role="img" aria-label="病院の建物と街"><defs><linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b9d6dc"/><stop offset="1" stop-color="#eef4f4"/></linearGradient></defs><rect width="800" height="400" fill="url(#g2)"/><path d="M0 300 h90 v-60 h60 v40 h70 v-90 h50 v110 h560 V400 H0Z" fill="#cbdadc"/><rect x="250" y="110" width="330" height="250" fill="#f6f9f9"/><rect x="250" y="110" width="330" height="18" fill="#0b6f78" opacity=".85"/>' + (function () { var s = ""; for (var r = 0; r < 6; r++) for (var c = 0; c < 9; c++) s += '<rect x="' + (266 + c * 34) + '" y="' + (142 + r * 30) + '" width="22" height="16" fill="' + ((r * 9 + c) % 7 === 3 ? "#f3d38a" : "#9fbcc2") + '"/>'; return s; })() + '<rect x="380" y="318" width="70" height="42" fill="#0b6f78" opacity=".9"/><rect x="392" y="296" width="46" height="16" rx="2" fill="#ffffff"/><text x="415" y="308" text-anchor="middle" font-size="11" font-weight="700" fill="#0b6f78" font-family="sans-serif">外来</text><path d="M0 360 H800 V400 H0Z" fill="#9fb4b7"/>' + [[90,360],[120,360],[640,360],[680,360],[720,360]].map(function (p) { return '<circle cx="' + p[0] + '" cy="' + (p[1] - 18) + '" r="16" fill="#5f8f7a"/><rect x="' + (p[0] - 2) + '" y="' + (p[1] - 6) + '" width="4" height="8" fill="#5b4a3a"/>'; }).join("") + '</svg>',
+    tsucho: '<svg viewBox="0 0 800 400" preserveAspectRatio="xMidYMid slice" role="img" aria-label="住宅街と駅"><defs><linearGradient id="g3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9d9b8"/><stop offset="1" stop-color="#f6f1e4"/></linearGradient></defs><rect width="800" height="400" fill="url(#g3)"/><circle cx="640" cy="110" r="38" fill="#f2b766" opacity=".85"/><path d="M0 250 h60 v-70 h50 v-40 h40 v110 h80 v-150 h60 v150 h90 v-90 h70 v90 h400 V400 H0Z" fill="#d8ccb2"/>' + [[90,300,"#c98d6b"],[200,300,"#a9b6c9"],[320,300,"#d7b26a"],[460,300,"#b5c6a8"],[580,300,"#c98d6b"],[690,300,"#a9b6c9"]].map(function (h) { return '<rect x="' + h[0] + '" y="' + h[1] + '" width="80" height="60" fill="' + h[2] + '"/><path d="M' + (h[0] - 8) + ' ' + h[1] + ' L' + (h[0] + 40) + ' ' + (h[1] - 32) + ' L' + (h[0] + 88) + ' ' + h[1] + 'Z" fill="#6b6250"/><rect x="' + (h[0] + 30) + '" y="' + (h[1] + 28) + '" width="18" height="32" fill="#5b4a3a"/>'; }).join("") + '<path d="M0 372 H800" stroke="#24427e" stroke-width="5"/><path d="M0 382 H800" stroke="#6b6250" stroke-width="2" stroke-dasharray="10 8"/><rect x="520" y="356" width="160" height="18" rx="3" fill="#24427e"/></svg>'
+  };
+
+  var D = {
+    gelande: {
+      mark: "雪", name: "白嶺スノーパーク", sub: ["第1期", "ローカルゲレンデ", "長野・北信"],
+      stats: [["資金", "6,000万円", "借入なし", "", 1], ["評判", "35", "目標 52", ""], ["来場者", "1,284人", "＋112（前日比）", "up"], ["積雪", "22cm", "−4（前日比）", "dn"], ["天気", "雪", "−6.5℃（予報）", ""]],
+      legend: ["コース", "初級 3", "中級 2", "上級 1"],
+      nav: [["ops", "運営"], ["facility", "施設"], ["manage", "経営"], ["money", "収支"], ["log", "記録"]],
+      bl: '12/14(日)<span class="kg1-vs"></span><span class="tg">大雪注意報</span>', br: '営業中<span class="kg1-vs"></span><span class="mu">コース 6本</span>',
+      msg: "午後から混み始めた ・ 第2リフトに 20分待ち", date: "12/14(日)",
+      kpis: [["前日の利益", "−38", "万円", "▼ 赤字 2 日目", 1], ["来場者", "1,284", "人", "週末で多め"], ["資金", "6,000", "万円", "借入なし"], ["輸送力の使用率", "86", "%", "100% で満員", 0, 86]],
+      todo: [["積雪が 20cm を切りそう。造雪機を動かすと 3 日で戻る", "造雪する", 1], ["第2リフトの法定検査まで 3 日", "予約する"]],
+      chartH: "12月の来場者と利益", ledH: "12月の収支（万円）",
+      ledger: [["リフト券", "2,140", "1,980"], ["レンタル・食事", "880", "860"], ["人件費", "−1,620", "−1,540"], ["索道の維持", "−540", "−520"]], total: ["営業利益", "＋860", "＋780"],
+      log: [["12/14", "大雪注意報。夜のうちに 40cm 積もった", "event"], ["12/13", "週末の来場が 1,500人を超えた", "good"], ["12/12", "第1リフトが強風で 2 時間止まった", "bad"]],
+      ptabs: ["価格・営業", "施策・資金", "研究"],
+      sliders: [["1日券（昼）", 3000, 9000, 5500, "円", "基準 5,500円 ・ 集客 100% ・ 満足度 ＋0"], ["子ども・学生割引", 0, 50, 20, "%", "対象は来場者の約 25%。集客 ＋4.5%、入場料収入 −5.0%"]],
+      facs: [["索", "第2リフト", "Lv 2", 2, "輸送力 <b>1,200人/時</b> ・ 設置 12年", "増強", "1億2,000万円", 1], ["灯", "ナイター照明", "未設置", 0, "夜の来場 <b>＋12%</b> ・ 電気代 <b>月 80万円</b>", "建てる", "3,500万円"]],
+      ev: ["12/14(日) の出来事", "大雪で第1リフトの点検が必要になった", "夜のうちに 40cm 積もった。点検に半日かかる。", [["朝から止めて点検する", "午前の売上が減る（−60万円）。安全の評判 ＋2"], ["昼まで動かし、昼休みに点検する", "売上は保てるが、止まる確率が少し上がる"]]]
+    },
+    clinic: {
+      mark: "診", name: "闘病シミュレーター", sub: ["入院 12日目", "内科病棟", "52歳・会社員"],
+      stats: [["体調", "62", "＋3（昨日比）", "up", 1], ["血糖（空腹時）", "142mg/dL", "目標 130 未満", ""], ["体重", "71.4kg", "−0.6（週）", "up"], ["自己負担", "4.2万円", "今月", ""], ["睡眠", "6.1時間", "−0.8（昨日比）", "dn"]],
+      legend: ["重症度", "軽症", "中等症", "重症"],
+      nav: [["ops", "今日"], ["facility", "診察"], ["manage", "治療"], ["money", "医療費"], ["log", "カルテ"]],
+      bl: '12/14(日) 9:20<span class="kg1-vs"></span><span class="tg">回診まで 40分</span>', br: '入院中<span class="kg1-vs"></span><span class="mu">4 階 東病棟</span>',
+      msg: "主治医：食事の量を少し見直しましょう", date: "12/14(日)",
+      kpis: [["体調", "62", "/100", "▲ 3 日続けて上向き"], ["空腹時血糖", "142", "mg/dL", "目標 130 未満"], ["歩いた量", "3,820", "歩", "目標 5,000歩"], ["退院の目安", "58", "%", "条件 5 つのうち 3 つ", 0, 58]],
+      todo: [["朝食前の血糖測定がまだ", "測る", 1], ["10:00 主治医の回診。聞きたいことを書いておく", "メモする"]],
+      chartH: "入院してからの空腹時血糖", ledH: "今月の医療費（円）",
+      ledger: [["入院基本料（3割）", "38,400", "—"], ["検査", "6,200", "—"], ["薬", "4,800", "—"], ["高額療養費の払い戻し", "−7,400", "—"]], total: ["自己負担の合計", "42,000", "—"],
+      log: [["12/14", "主治医と食事の量を見直した", "event"], ["12/13", "空腹時血糖が 150 を下回った", "good"], ["12/12", "夜に眠れず、看護師に相談した", "bad"]],
+      ptabs: ["治療の方針", "生活", "検査"],
+      sliders: [["1日の食事の量", 1200, 2400, 1800, "kcal", "主治医の提案は 1,600〜1,800kcal。満足度 −2"], ["病棟の散歩", 0, 60, 20, "分", "血糖 −3 の見込み。疲れやすさ ＋1"]],
+      facs: [["薬", "メトホルミン", "継続", 3, "朝夕食後 ・ 副作用の記録 <b>なし</b>", "相談する", "主治医に", 0], ["検", "HbA1c の検査", "次回 12/20", 0, "前回 <b>7.8%</b> ・ 目標 <b>7.0% 未満</b>", "受ける", "自己負担 600円", 1]],
+      ev: ["12/14(日) 回診", "主治医から食事の提案があった", "「間食を減らして、1日 1,700kcal くらいにしてみましょう」", [["提案どおりにする", "血糖の改善が早まる。満足度 −3"], ["量はそのままで、夕食を早める", "改善は少し遅い。満足度 ±0"]]]
+    },
+    tsucho: {
+      mark: "通", name: "人生通帳", sub: ["28歳", "会社員 6年目", "2026年 下期"],
+      stats: [["預金", "182万円", "＋14（半期）", "up", 1], ["手取り", "24.6万円", "月", ""], ["満足度", "64", "−2（半期）", "dn"], ["健康", "80", "±0", ""], ["仕事の評価", "B", "前期 B−", "up"]],
+      legend: ["通帳", "入金", "出金", "繰越"],
+      nav: [["ops", "今期"], ["facility", "暮らし"], ["manage", "仕事"], ["money", "家計"], ["log", "通帳"]],
+      bl: '2026年 下期<span class="kg1-vs"></span><span class="tg">住民税の通知</span>', br: '東京都<span class="kg1-vs"></span><span class="mu">1K 家賃 8.2万円</span>',
+      msg: "冬のボーナスが入った ・ 使い道を決める", date: "12月",
+      kpis: [["半期の収支", "＋14", "万円", "▲ 前期より ＋6"], ["預金", "182", "万円", "生活費の 9 か月分"], ["貯蓄率", "12", "%", "目標 15%"], ["奨学金の残り", "41", "%", "あと 4 年", 0, 41]],
+      todo: [["住民税の通知が届いた（年 18.4万円）", "確認する", 1], ["ボーナスの使い道を決める", "決める"]],
+      chartH: "この 3 年の預金", ledH: "下期の収支（万円）",
+      ledger: [["給与（手取り）", "147.6", "141.0"], ["賞与（手取り）", "38.0", "34.5"], ["家賃", "−49.2", "−49.2"], ["食費・日用品", "−36.4", "−35.1"], ["奨学金の返済", "−9.6", "−9.6"]], total: ["半期の収支", "＋14.0", "＋8.0"],
+      log: [["12/10", "冬のボーナスが入った（38.0万円）", "good"], ["11/28", "同期の結婚式（ご祝儀 3万円）", "event"], ["10/04", "スマホが壊れて買い替えた", "bad"]],
+      ptabs: ["家計", "暮らし", "将来"],
+      sliders: [["毎月の先取り貯金", 0, 80000, 30000, "円", "貯蓄率 12% → 15%。自由に使えるお金 −3,000円"], ["外食の回数", 0, 12, 6, "回/月", "満足度 ＋2。食費 ＋9,000円"]],
+      facs: [["積", "つみたて投資", "月 1 万円", 2, "評価額 <b>36.4万円</b> ・ 損益 <b>＋4.1万円</b>", "変える", "金額と商品", 0], ["資", "資格の勉強", "未着手", 0, "評価 <b>＋1 段階</b>の見込み ・ 半年 <b>120時間</b>", "始める", "教材 2.4万円", 1]],
+      ev: ["12月の出来事", "冬のボーナスが入った（38.0万円）", "使い道を決める。あとで変えることもできる。", [["半分を預金、半分を旅行に", "満足度 ＋6。預金 ＋19万円"], ["全部を奨学金の繰り上げ返済に", "利息が 1.2万円減る。満足度 −1"]]]
+    }
+  };
+
+  var subj = "gelande", t = 0;
+  function sig(s) { return s; }
+
+  function render() {
+    var d = D[subj];
+    document.documentElement.setAttribute("data-kg1", subj);
+    $("mark").textContent = d.mark; $("name").textContent = d.name;
+    $("sub").innerHTML = d.sub.join('<span class="kg1-vs"></span>');
+    $("stats").innerHTML = d.stats.map(function (s) {
+      return '<div class="kg1-tile"><div class="k">' + s[0] + '</div><div class="v' + (s[4] ? " is-hero" : "") + '">' + s[1] + '</div><div class="d' + (s[3] ? " is-" + s[3] : "") + '">' + s[2] + "</div></div>";
+    }).join("");
+    $("legend").innerHTML = '<span class="lb">' + d.legend[0] + '</span><span class="kg1-cat c1">' + d.legend[1] + '</span><span class="kg1-cat c2">' + d.legend[2] + '</span><span class="kg1-cat c3">' + d.legend[3] + "</span>";
+    var nav = d.nav.map(function (n, i) { return '<button aria-selected="' + (i === 0) + '">' + KG1.icon(n[0]) + "<span>" + n[1] + "</span></button>"; }).join("");
+    $("rail").innerHTML = nav; $("bar").innerHTML = nav;
+    KG1.tabs($("rail")); KG1.tabs($("bar"));
+    $("scene").innerHTML = SCENES[subj];
+    $("bl").innerHTML = d.bl; $("br").innerHTML = d.br; $("msg").textContent = d.msg; $("date").textContent = d.date;
+    $("kpis").innerHTML = d.kpis.map(function (k) {
+      var g = k[5] != null ? '<div class="kg1-gauge"><i' + (k[5] >= 80 ? ' class="is-full"' : "") + ' style="width:' + k[5] + '%"></i><b style="right:0"></b></div>' : "";
+      return '<div class="kg1-kpi' + (k[4] ? " is-neg" : "") + '"><div class="kl">' + k[0] + '</div><div class="kv">' + k[1] + "<small>" + k[2] + "</small></div>" + g + '<div class="ks">' + k[3] + "</div></div>";
+    }).join("");
+    $("todoN").textContent = d.todo.length + " 件";
+    $("todo").innerHTML = d.todo.map(function (x, i) { return '<div class="td"><span>' + x[0] + '</span><button class="kg1-btn' + (x[2] ? " is-sig" : "") + '" data-ev="' + i + '">' + x[1] + "</button></div>"; }).join("");
+    [].forEach.call($("todo").querySelectorAll("button"), function (b) { b.onclick = openEvent; });
+    $("chartH").textContent = d.chartH;
+    var ys = subj === "clinic" ? [168, 164, 160, 158, 161, 155, 152, 150, 153, 149, 147, 145, 144, 142] : subj === "tsucho" ? [62, 70, 81, 88, 95, 104, 118, 122, 131, 140, 152, 160, 168, 182] : [520, 610, 580, 760, 980, 940, 700, 660, 800, 1010, 960, 720, 690, 1284];
+    var mx = Math.max.apply(null, ys) * 1.1, mn = subj === "clinic" ? 120 : 0;
+    var X = function (i) { return 40 + i * 27; }, Y = function (v) { return 120 - (v - mn) / (mx - mn) * 100; };
+    var pts = ys.map(function (v, i) { return X(i) + "," + Y(v).toFixed(1); }).join(" ");
+    var goal = subj === "clinic" ? '<line class="ax" x1="30" x2="410" y1="' + Y(130) + '" y2="' + Y(130) + '" stroke-dasharray="4 3" style="stroke:var(--good)"/><text x="410" y="' + (Y(130) - 4) + '" text-anchor="end">目標 130</text>' : "";
+    $("chart").innerHTML = '<svg class="kg1-chart" viewBox="0 0 420 140" role="img" aria-label="' + d.chartH + '"><line class="ax" x1="30" x2="410" y1="20" y2="20"/><line class="ax" x1="30" x2="410" y1="70" y2="70"/><line class="zero" x1="30" x2="410" y1="120" y2="120"/>' + goal + '<polygon class="ar" points="' + X(0) + ",120 " + pts + " " + X(ys.length - 1) + ',120"/><polyline class="ln" points="' + pts + '"/><circle class="mk" cx="' + X(ys.length - 1) + '" cy="' + Y(ys[ys.length - 1]).toFixed(1) + '" r="3.5"/><text x="' + X(0) + '" y="136">はじめ</text><text x="' + X(ys.length - 1) + '" y="136" text-anchor="end">いま</text></svg>';
+    $("log").innerHTML = d.log.map(function (l) { return '<li class="is-' + l[2] + '"><span class="dd">' + l[0] + '</span><span class="t">' + l[1] + "</span></li>"; }).join("");
+    $("ptabs").innerHTML = d.ptabs.map(function (p, i) { return '<button aria-selected="' + (i === 0) + '">' + p + "</button>"; }).join("");
+    KG1.tabs($("ptabs"));
+    var fmt = function (v, u) { return (u === "円" || u === "kcal" ? Number(v).toLocaleString("ja-JP") : v) + u; };
+    $("pbody").innerHTML = '<h3 class="kg1-h">' + d.ptabs[0] + "</h3>" + d.sliders.map(function (s, i) {
+      return '<div class="kg1-slider"><div class="top"><label for="sl' + i + '">' + s[0] + '</label><output id="so' + i + '" for="sl' + i + '">' + fmt(s[3], s[4]) + '</output></div><input id="sl' + i + '" type="range" min="' + s[1] + '" max="' + s[2] + '" value="' + s[3] + '" step="' + ((s[2] - s[1]) / 60) + '"><div class="hint">' + s[5] + "</div></div>";
+    }).join("") + '<h3 class="kg1-h">' + (subj === "gelande" ? "施設" : subj === "clinic" ? "薬と検査" : "続けていること") + "</h3>" + d.facs.map(function (f) {
+      var pips = ""; for (var i = 0; i < 5; i++) pips += '<i' + (i < f[3] ? ' class="on"' : "") + "></i>";
+      return '<div class="kg1-fac"><div class="bd" aria-hidden="true">' + f[0] + '</div><div class="nm">' + f[1] + '<span class="lv">' + f[2] + "</span>" + (f[3] ? '<span class="kg1-pips">' + pips + "</span>" : "") + '</div><div class="ef">' + f[4] + '</div><div class="buy"><button class="kg1-btn' + (f[7] ? " is-primary" : "") + '">' + f[5] + "</button><small>" + f[6] + "</small></div></div>";
+    }).join("");
+    d.sliders.forEach(function (s, i) { $("sl" + i).oninput = function (e) { var v = +e.target.value; v = s[4] === "円" ? Math.round(v / 1000) * 1000 : Math.round(v); $("so" + i).textContent = fmt(v, s[4]); }; });
+    $("ledH").textContent = d.ledH;
+    $("ledger").innerHTML = '<thead><tr><th>項目</th><th>今期</th><th>前期</th></tr></thead><tbody>' + d.ledger.map(function (r) {
+      return "<tr><td>" + r[0] + "</td><td" + (/^−/.test(r[1]) ? ' class="is-neg"' : "") + ">" + r[1] + "</td><td>" + r[2] + "</td></tr>";
+    }).join("") + '<tr class="is-total"><td>' + d.total[0] + '</td><td class="is-pos">' + d.total[1] + "</td><td>" + d.total[2] + "</td></tr></tbody>";
+  }
+
+  function openEvent() {
+    var e = D[subj].ev;
+    $("evE").textContent = e[0]; $("evH").textContent = e[1]; $("evL").textContent = e[2];
+    $("evC").innerHTML = e[3].map(function (c) { return '<button class="kg1-choice"><b>' + c[0] + "</b><span>" + c[1] + "</span></button>"; }).join("");
+    [].forEach.call($("evC").querySelectorAll("button"), function (b) { b.onclick = function () { KG1.sheet($("ov"), false); KG1.toast("「" + b.querySelector("b").textContent + "」に決めた"); KG1.sfx("ok"); }; });
+    KG1.sheet($("ov"), true);
+  }
+
+  // 見本の設定
+  [].forEach.call($("subj").querySelectorAll("button"), function (b) { b.onclick = function () { subj = b.dataset.s; [].forEach.call($("subj").querySelectorAll("button"), function (x) { x.setAttribute("aria-checked", String(x === b)); }); render(); }; });
+  [].forEach.call($("mode").querySelectorAll("button"), function (b) { b.onclick = function () { KG1.setMode(b.dataset.m, "kg1-demo-mode"); [].forEach.call($("mode").querySelectorAll("button"), function (x) { x.setAttribute("aria-checked", String(x === b)); }); }; });
+  try { var sm = localStorage.getItem("kg1-demo-mode"); if (sm) { KG1.setMode(sm, "kg1-demo-mode"); [].forEach.call($("mode").querySelectorAll("button"), function (x) { x.setAttribute("aria-checked", String(x.dataset.m === sm)); }); } } catch (e) {}
+  var q = new URLSearchParams(location.search);
+  if (D[q.get("s")]) { subj = q.get("s"); [].forEach.call($("subj").querySelectorAll("button"), function (x) { x.setAttribute("aria-checked", String(x.dataset.s === subj)); }); }
+  if (q.get("m")) KG1.setMode(q.get("m"), "kg1-demo-tmp");
+
+  var playing = false;
+  $("playBtn").onclick = function () { playing = !playing; this.textContent = playing ? "一時停止" : "再生"; };
+  KG1.seg($("speed"));
+  $("bigBtn").onclick = function () { var v = $("viewer"), on = !v.classList.contains("is-big"); v.classList.toggle("is-big", on); this.setAttribute("aria-pressed", String(on)); this.textContent = on ? "閉じる" : "拡大"; };
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && $("viewer").classList.contains("is-big")) $("bigBtn").click(); });
+  $("menuBtn").onclick = function () { KG1.toast("メニューは見本では開かない"); };
+  render();
+})();
+</script>
+</body>
+</html>
