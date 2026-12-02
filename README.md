@@ -6,6 +6,8 @@ KG1 は、自分が作るゲームの画面をそろえるための標準であ�
 
 **位置づけ:** 個人の標準。ライセンスは MIT（`LICENSE`）。
 
+**正本:** GitHub の公開リポジトリ kami2news/kg1-game-design。claude.ai のデザインシステム「KG1」はその写しで、直すときは GitHub を直してから写す。
+
 **見本:** `index.html`（見本の画面。題材と明暗を切り替えられる）・`catalog.html`（部品カタログ）。GitHub Pages: https://kami2news.github.io/kg1-game-design/
 
 説明は日本語で書く。英語は見出しと部品の名前だけ。
