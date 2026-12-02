@@ -39,6 +39,7 @@ KG1 は、自分が作るゲームの画面をそろえるための標準であ�
 | 部品 | `components/README.md` | 28 部品のカタログ（各部品の `README.md` と `preview.html`） |
 | 言葉 | `content.md` | ゲーム内の文体・ボタンの言葉・数字と単位・日付 |
 | 動きと音 | `motion-sound.md` | 動きの速さ、動きを減らす設定、効果音と BGM |
+| 適用記録 | `adoption.md` | KG1 を当てたゲームと、どこまで移したか（ゲレンデ支配人は第 1 段まで） |
 | 決めたこと | `decisions.md` | 判断の記録（G 番号）と、まだ相談したい点 |
 | 記録 | `changelog.md` | 変更履歴 |
 
@@ -75,6 +76,7 @@ KG1 は、自分が作るゲームの画面をそろえるための標準であ�
 | `gen/build.py` | トークンの生成とコントラスト検査。結果は `gen/contrast-report.md` |
 | `gen/previews.py` | 部品の見本と `catalog.html` の生成 |
 | `gen/a11y_check.py` | 土台の基準の検査（全題材 × 明暗 × 画面幅 × 遊びの値）。結果は `gen/a11y-report.md` |
+| `gen/a11y_game.py` | KG1 を当てたゲーム本体の検査（開始画面・本編・全タブ × 明暗 × 画面幅） |
 | `gen/units.py` | 数と単位の間の空白を直す・調べる（`python3 gen/units.py --check <ファイル>`） |
 | `index.html` | 見本の画面（GitHub Pages のトップ） |
 | `catalog.html` | 部品カタログ |

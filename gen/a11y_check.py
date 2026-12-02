@@ -55,6 +55,7 @@ JS = r"""
   // 操作
   document.querySelectorAll(".kg1-shell button, .kg1-shell input, .kg1-shell select, .kg1-shell a[href]").forEach(el => {
     if (skip(el) || !visible(el)) return;
+    if (el.tagName === "A" && getComputedStyle(el).display === "inline") return;  // 文中のリンクは O1 の対象外（WCAG 2.5.8 の例外）
     const h = el.getBoundingClientRect().height;
     const overlay = el.closest(".kg1-overbtn, .kg1-camseg, .kg1-play, .kg1-viewer") || (innerWidth < 600 && el.closest("header"));
     const range = el.type === "range";
