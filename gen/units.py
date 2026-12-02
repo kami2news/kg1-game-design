@@ -101,7 +101,9 @@ def fix_game_source(src):
     - `${n}日` のような式の後ろの単位、`n + '人'` のようにつなぐ単位、文字の中の「40cm」の 3 つ
     - 「第」とその後ろの数
     CSS（<style>）は触らない。px と % は対象外。"""
-    parts = re.split(r"(<style.*?</style>)", src, flags=re.S)
+    # CSS と、埋め込んだデータ（base64 の音・画像、data: URI）は触らない。
+    # 2026-12-02 の v63 で BGM の base64 に空白を入れて壊した反省から、長い英数字の並びを守る
+    parts = re.split(r"(<style.*?</style>|data:[^'\"`\s)]*|[A-Za-z0-9+/=_-]{80,})", src, flags=re.S)
     out = []
     for i, p in enumerate(parts):
         if i % 2:

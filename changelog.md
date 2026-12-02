@@ -1,5 +1,11 @@
 # 変更履歴 / Changelog
 
+## v0.5.0（2026-12-02）
+
+- ゲームの CSS を整理する道具 `gen/css_prune.py`、遊びの変数に通す `gen/play_bridge.py`、前後を比べる `gen/style_snapshot.py` を足した（G20）。
+- `gen/units.py` の `fix_game_source()` が埋め込みデータを触らないように直した（G21）。
+- ゲレンデ支配人を v64 で第 2 ・3 段まで移した（`adoption.md`）。
+
 ## v0.4.0（2026-12-02）
 
 - 言葉と数の間も半角あけることにした（G18）。`gen/units.py` に足し、見本・文書を直した。
