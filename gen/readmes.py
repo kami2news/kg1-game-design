@@ -60,11 +60,13 @@ R = {
 }
 GROUP_ORDER = ["操作 / Actions","移動 / Navigation","上部 / Header","情景 / Scene","数字 / Data","パネル / Panel","対話 / Dialogs","開始 / Start"]
 import importlib.util, sys
+sys.path.insert(0, str(ROOT / "gen"))
+from units import fix_markdown  # 数と単位の間をあける（G11）
 spec = importlib.util.spec_from_file_location("pv", ROOT/"gen"/"previews.py"); pv = importlib.util.module_from_spec(spec); spec.loader.exec_module(pv)
 assert set(R) == set(pv.C), set(R) ^ set(pv.C)
 for n,(summary, markup, rules) in R.items():
     txt = f"# {n}\n\n{summary}\n\n## 使い方 / Usage\n\n{markup}\n\n## 決まり / Rules\n\n" + "\n".join("- "+r for r in rules) + f"\n\n## 見本 / Preview\n\n`preview.html`（単体で開ける。`?theme=clinic-dark` のように題材と明暗を指定できる）。\n"
-    (ROOT/"components"/n/"README.md").write_text(txt, encoding="utf-8")
+    (ROOT/"components"/n/"README.md").write_text(fix_markdown(txt), encoding="utf-8")
 lines = ["# 部品 / Components", "", f"KG1 の部品は {len(R)} 個。スタイルは `bundle.css`、道具は `bundle.js`（`window.KG1`）。まとめて見るときは `../catalog.html`。", ""]
 for g in GROUP_ORDER:
     lines += [f"## {g}", "", "| 部品 | 中身 |", "|---|---|"]
@@ -80,5 +82,5 @@ lines += ["## 道具 / bundle.js", "", "| 名前 | 働き |", "|---|---|",
  "| `KG1.toast(text, ms?)` | トースト |",
  "| `KG1.sfx(name)` ・ `KG1.sfx(true)` で入、`false` で切 | 合成の効果音、入切 |",
  "| `KG1.reducedMotion()` | 動きを減らす設定かどうか |", ""]
-(ROOT/"components"/"README.md").write_text("\n".join(lines), encoding="utf-8")
+(ROOT/"components"/"README.md").write_text(fix_markdown("\n".join(lines)), encoding="utf-8")
 print("ok", len(R))

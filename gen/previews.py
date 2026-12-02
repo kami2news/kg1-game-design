@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """KG1: 部品の見本（components/<部品>/preview.html）と、まとめて見る catalog.html を作る。
 見本の HTML はここが正本。部品の説明は components/<部品>/README.md に手で書く。"""
-import pathlib, html
+import pathlib, html, sys
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from units import fix_html_text  # 数と単位の間に改行しない空白（G11）
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 
@@ -233,6 +235,8 @@ var u=new URLSearchParams(location.search).get("theme");if(u)document.documentEl
 '''
 
 def main():
+    for k, (g, h, sub, body) in list(C.items()):
+        C[k] = (g, h, fix_html_text(sub, " "), fix_html_text(body))
     for name, (g, h, s, body) in C.items():
         d = ROOT / "components" / name
         d.mkdir(parents=True, exist_ok=True)

@@ -1,6 +1,6 @@
 # KG1 ゲーム用デザイン標準 / KG1 Game Design System
 
-KG1 は、自分が作るゲームの画面をそろえるための標準である。対象は単一 HTML のブラウザゲーム（ゲレンデ支配人・闘病シミュレーター・人生通帳など）と、PC 版の 3D 表示（WebGL）の上に重ねる画面表示。
+KG1 は、自分が作るゲームの画面をそろえるための標準である。対象は単一 HTML のブラウザゲーム（ゲレンデ支配人など）と、PC 版の 3D 表示（WebGL）の上に重ねる画面表示。
 
 業務アプリ向けの標準 KM1 をゲームに当てはめると、どうしても事務的で落ち着かない画面になる。そこで、遊んでいてうまくいっている「ゲレンデ支配人」（v44〜v61）の画面を分解して、ほかのゲームでも使える形に直したのが KG1 である。KM1 とは互いに頼らない別の標準で、ゲームの画面は KG1、道具やアプリの画面は KM1 で作る。
 
@@ -8,7 +8,7 @@ KG1 は、自分が作るゲームの画面をそろえるための標準であ�
 
 **正本:** GitHub の公開リポジトリ kami2news/kg1-game-design。claude.ai のデザインシステム「KG1」はその写しで、直すときは GitHub を直してから写す。
 
-**見本:** `index.html`（見本の画面。題材と明暗を切り替えられる）・`catalog.html`（部品カタログ）。GitHub Pages: https://kami2news.github.io/kg1-game-design/
+**見本:** `index.html`（見本の画面。題材と明暗を切り替えられる。診療と通帳は仕組みを見せるための架空の題材）・`catalog.html`（部品カタログ）。GitHub Pages: https://kami2news.github.io/kg1-game-design/
 
 説明は日本語で書く。英語は見出しと部品の名前だけ。
 
@@ -67,5 +67,6 @@ KG1 は、自分が作るゲームの画面をそろえるための標準であ�
 | `components/<部品>/` | 各部品の説明 `README.md` と見本 `preview.html` |
 | `gen/build.py` | トークンの生成とコントラスト検査。結果は `gen/contrast-report.md` |
 | `gen/previews.py` | 部品の見本と `catalog.html` の生成 |
+| `gen/units.py` | 数と単位の間の空白を直す・調べる（`python3 gen/units.py --check <ファイル>`） |
 | `index.html` | 見本の画面（GitHub Pages のトップ） |
 | `catalog.html` | 部品カタログ |

@@ -58,7 +58,7 @@ KG1 の部品は 27 個。スタイルは `bundle.css`、道具は `bundle.js`�
 
 | 部品 | 中身 |
 |---|---|
-| [Sheet](Sheet/README.md) | シート・モーダル。出来事と選択肢を出す。スマホは下から、700px 以上は真ん中に出る。 |
+| [Sheet](Sheet/README.md) | シート・モーダル。出来事と選択肢を出す。スマホは下から、700 px 以上は真ん中に出る。 |
 | [Toast](Toast/README.md) | トースト。決めたことの結果などを短く知らせ、自動で消える。 |
 
 ## 開始 / Start
@@ -73,7 +73,7 @@ KG1 の部品は 27 個。スタイルは `bundle.css`、道具は `bundle.js`�
 
 | 名前 | 働き |
 |---|---|
-| `KG1.icon(name, label?)` | 20px の線のアイコンの SVG を返す。名前は `KG1.icons` |
+| `KG1.icon(name, label?)` | 20 px の線のアイコンの SVG を返す。名前は `KG1.icons` |
 | `KG1.setMode(mode, key?)` / `KG1.loadMode(key?)` | 明暗を auto・light・dark に切り替え、保存する |
 | `KG1.tabs(el, onChange?)` | タブ・ナビのキー操作と選択の状態 |
 | `KG1.seg(el, onChange?)` | セグメントの切り替え |
