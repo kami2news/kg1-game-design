@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ja" data-theme="gelande-light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>KG1 部品カタログ</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=Zen+Maru+Gothic:wght@500;700;900&family=Shippori+Mincho+B1:wght@600;800&family=DotGothic16&display=swap">
 <link rel="stylesheet" href="tokens.css"><link rel="stylesheet" href="components/bundle.css">
 <style>
 body{margin:0}
@@ -17,11 +17,11 @@ body{margin:0}
 </style></head>
 <body class="kg1">
 <div class="cat-top">
- <div class="kg1-titlebar"><div class="kg1-mark" aria-hidden="true">G</div><div class="kg1-names"><div class="kg1-name"><a href="./">KG1</a> 部品カタログ</div><div class="kg1-sub">27 部品<span class="kg1-vs"></span>v0.1</div></div></div>
+ <div class="kg1-titlebar"><div class="kg1-mark" aria-hidden="true">G</div><div class="kg1-names"><div class="kg1-name"><a href="./">KG1</a> 部品カタログ</div><div class="kg1-sub">28 部品<span class="kg1-vs"></span>v0.1</div></div></div>
  <div class="kg1-seg" id="th" role="radiogroup" aria-label="題材"><button role="radio" aria-checked="true" data-s="gelande">ゲレンデ</button><button role="radio" aria-checked="false" data-s="clinic">診療</button><button role="radio" aria-checked="false" data-s="tsucho">通帳</button></div>
  <div class="kg1-seg" id="md" role="radiogroup" aria-label="明暗"><button role="radio" aria-checked="true" data-m="light">明</button><button role="radio" aria-checked="false" data-m="dark">暗</button></div>
 </div>
-<div class="cat-wrap"><nav class="cat-toc" aria-label="部品"><a href="#Button">Button</a><a href="#Segmented">Segmented</a><a href="#PlayBar">PlayBar</a><a href="#NavRail">NavRail</a><a href="#TabBar">TabBar</a><a href="#Tabs">Tabs</a><a href="#TitleBar">TitleBar</a><a href="#StatStrip">StatStrip</a><a href="#CategoryLegend">CategoryLegend</a><a href="#Viewer">Viewer</a><a href="#HUD3D">HUD3D</a><a href="#KpiCard">KpiCard</a><a href="#Meter">Meter</a><a href="#Chip">Chip</a><a href="#KeyValue">KeyValue</a><a href="#Ledger">Ledger</a><a href="#Chart">Chart</a><a href="#Log">Log</a><a href="#SectionHeading">SectionHeading</a><a href="#TodoItem">TodoItem</a><a href="#SliderRow">SliderRow</a><a href="#FacilityRow">FacilityRow</a><a href="#Sheet">Sheet</a><a href="#Toast">Toast</a><a href="#Field">Field</a><a href="#PickCard">PickCard</a><a href="#StartScreen">StartScreen</a></nav><main><h2 class="cat-g">操作 / Actions</h2>
+<div class="cat-wrap"><nav class="cat-toc" aria-label="部品"><a href="#Button">Button</a><a href="#Segmented">Segmented</a><a href="#PlayBar">PlayBar</a><a href="#NavRail">NavRail</a><a href="#TabBar">TabBar</a><a href="#Tabs">Tabs</a><a href="#TitleBar">TitleBar</a><a href="#StatStrip">StatStrip</a><a href="#CategoryLegend">CategoryLegend</a><a href="#Viewer">Viewer</a><a href="#HUD3D">HUD3D</a><a href="#KpiCard">KpiCard</a><a href="#Meter">Meter</a><a href="#Chip">Chip</a><a href="#KeyValue">KeyValue</a><a href="#Ledger">Ledger</a><a href="#Chart">Chart</a><a href="#Log">Log</a><a href="#SectionHeading">SectionHeading</a><a href="#TodoItem">TodoItem</a><a href="#SliderRow">SliderRow</a><a href="#FacilityRow">FacilityRow</a><a href="#Sheet">Sheet</a><a href="#Toast">Toast</a><a href="#Field">Field</a><a href="#PickCard">PickCard</a><a href="#StartScreen">StartScreen</a><a href="#PlayAxes">PlayAxes</a></nav><main><h2 class="cat-g">操作 / Actions</h2>
 <section class="cat-item" id="Button"><div class="cat-h"><b>Button</b><span>墨・要対応・枠だけの 3 種</span><a href="components/Button/README.md">説明</a></div><div class="cat-body"><div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
  <button class="kg1-btn is-primary">施設を建てる</button>
  <button class="kg1-btn">あとで決める</button>
@@ -187,10 +187,43 @@ body{margin:0}
  <div class="kg1-karte"><div class="k-h"><b>北信・野沢</b><span>バランス型・温泉</span></div>
   <div class="k-c"><span>初期資金</span><b>6,000<small style="font-size:13px">万円</small></b></div></div>
  <button class="kg1-btn is-primary is-wide">開業準備にとりかかる</button>
+</div></div></section>
+<h2 class="cat-g">遊び / Play</h2>
+<section class="cat-item" id="PlayAxes"><div class="cat-h"><b>PlayAxes</b><span>同じ部品を題材ごとの遊びで組んだ見本</span><a href="components/PlayAxes/README.md">説明</a></div><div class="cat-body"><style>.pa{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}.pa-col{min-width:0}@media(max-width:760px){.pa{grid-template-columns:1fr}}</style>
+<div class="pa">
+<div class="pa-col" data-kg1-shape="soft" data-kg1-surface="ledger" data-kg1-select="ink" data-kg1-heading="rule" data-kg1-display="gothic" data-kg1-density="cozy">
+ <div class="t-label kg1-muted" style="margin-bottom:8px">ゲレンデ：soft・台帳・墨・下線・ゴシック</div>
+ <div class="kg1-titlebar"><div class="kg1-mark" aria-hidden="true">雪</div><div class="kg1-names"><div class="kg1-name">白嶺スノーパーク</div></div></div>
+ <h3 class="kg1-h">今日のひと手<span class="aside">1 件</span></h3>
+ <div class="kg1-todo"><div class="td"><span>積雪が 20 cm を切りそう</span><button class="kg1-btn is-sig">造雪する</button></div></div>
+ <div class="kg1-seg" style="margin-top:10px"><button aria-pressed="true">×1</button><button aria-pressed="false">×2</button><button aria-pressed="false">×4</button></div>
+ <table class="kg1-ledger" style="margin-top:10px"><tbody><tr><td>リフト券</td><td>2,140</td></tr><tr class="is-total"><td>合計</td><td class="is-pos">＋860</td></tr></tbody></table>
+ <div style="margin-top:10px"><button class="kg1-btn is-primary">増強する</button></div>
+</div>
+<div class="pa-col" data-kg1-shape="round" data-kg1-surface="card" data-kg1-select="accent" data-kg1-heading="large" data-kg1-display="maru" data-kg1-density="cozy">
+ <div class="t-label kg1-muted" style="margin-bottom:8px">診療（見本）：丸い・カード・操作色・大きく・丸ゴ</div>
+ <div class="kg1-titlebar"><div class="kg1-mark" aria-hidden="true">診</div><div class="kg1-names"><div class="kg1-name">佐藤 健一（52）</div></div></div>
+ <h3 class="kg1-h">今日のひと手<span class="aside">1 件</span></h3>
+ <div class="kg1-todo"><div class="td"><span>朝食前の血糖測定がまだ</span><button class="kg1-btn is-sig">測る</button></div></div>
+ <div class="kg1-seg" style="margin-top:10px"><button aria-pressed="true">×1</button><button aria-pressed="false">×2</button><button aria-pressed="false">×4</button></div>
+ <table class="kg1-ledger" style="margin-top:10px"><tbody><tr><td>検査</td><td>6,200</td></tr><tr class="is-total"><td>合計</td><td class="is-pos">42,000</td></tr></tbody></table>
+ <div style="margin-top:10px"><button class="kg1-btn is-primary">相談する</button></div>
+</div>
+<div class="pa-col" data-kg1-shape="sharp" data-kg1-surface="paper" data-kg1-select="outline" data-kg1-heading="stamp" data-kg1-display="mincho" data-kg1-density="compact">
+ <div class="t-label kg1-muted" style="margin-bottom:8px">通帳（見本）：角ばる・帳面・枠・印・明朝</div>
+ <div class="kg1-titlebar"><div class="kg1-mark" aria-hidden="true">通</div><div class="kg1-names"><div class="kg1-name">田中 葵の通帳</div></div></div>
+ <h3 class="kg1-h">今日のひと手<span class="aside">1 件</span></h3>
+ <div class="kg1-todo"><div class="td"><span>住民税の通知が届いた</span><button class="kg1-btn is-sig">確認する</button></div></div>
+ <div class="kg1-seg" style="margin-top:10px"><button aria-pressed="true">×1</button><button aria-pressed="false">×2</button><button aria-pressed="false">×4</button></div>
+ <table class="kg1-ledger" style="margin-top:10px"><tbody><tr><td>給与</td><td>147.6</td></tr><tr class="is-total"><td>合計</td><td class="is-pos">＋14.0</td></tr></tbody></table>
+ <div style="margin-top:10px"><button class="kg1-btn is-primary">決める</button></div>
+</div>
 </div></div></section></main></div>
 <script>
 var s="gelande",m=(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");
+var RECIPES={gelande:{shape:"soft",surface:"ledger",select:"ink",heading:"rule",display:"gothic",hud:"glass",density:"cozy",motion:"calm"},clinic:{shape:"round",surface:"card",select:"accent",heading:"large",display:"maru",hud:"solid",density:"cozy",motion:"calm"},tsucho:{shape:"sharp",surface:"paper",select:"outline",heading:"stamp",display:"mincho",hud:"solid",density:"compact",motion:"calm"}};
 function ap(){document.documentElement.setAttribute("data-theme",s+"-"+m);
+var r=RECIPES[s];Object.keys(r).forEach(function(k){document.querySelector("main").setAttribute("data-kg1-"+k,r[k])});
 document.querySelectorAll("#th button").forEach(function(b){b.setAttribute("aria-checked",String(b.dataset.s===s))});
 document.querySelectorAll("#md button").forEach(function(b){b.setAttribute("aria-checked",String(b.dataset.m===m))});}
 document.querySelectorAll("#th button").forEach(function(b){b.onclick=function(){s=b.dataset.s;ap()}});

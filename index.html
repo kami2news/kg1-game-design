@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>KG1 ゲーム用デザイン標準 — 見本の画面</title>
 <meta name="description" content="KG1：単一 HTML のゲームと PC 版 3D の画面表示のためのデザイン標準。題材ごとに色を差し替えて使う。">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=Zen+Maru+Gothic:wght@500;700;900&family=Shippori+Mincho+B1:wght@600;800&family=DotGothic16&display=swap">
 <link rel="stylesheet" href="tokens.css">
 <link rel="stylesheet" href="components/bundle.css">
 <style>
@@ -35,6 +35,7 @@
     <button role="radio" aria-checked="false" data-m="light">明</button>
     <button role="radio" aria-checked="false" data-m="dark">暗</button>
   </div>
+  <button class="kg1-btn" id="playOpen" style="min-height:32px;font-size:12.5px">遊びを変える</button>
   <span class="sp"></span>
   <a href="catalog.html">部品カタログ</a>
   <a href="https://github.com/kami2news/kg1-game-design">GitHub</a>
@@ -97,6 +98,16 @@
     <h2 id="evH"></h2>
     <p class="lead" id="evL"></p>
     <div class="kg1-choices" id="evC"></div>
+  </div>
+</div>
+
+<div class="kg1-overlay" id="playOv" hidden>
+  <div class="kg1-sheet" aria-labelledby="plH">
+    <div class="eyebrow">見本の設定</div>
+    <h2 id="plH">遊びを変える</h2>
+    <p class="lead">土台（色の役割・文字と操作の大きさ・コントラスト）は変えずに、ゲームごとの「遊び」だけを切り替える。題材を選ぶと、その題材の組み合わせに戻る。</p>
+    <div id="playAxes" style="display:flex;flex-direction:column;gap:12px"></div>
+    <div class="foot"><button class="kg1-btn is-primary" id="playClose">閉じる</button></div>
   </div>
 </div>
 
@@ -168,11 +179,38 @@
   };
 
   var subj = "gelande", t = 0;
+  // 遊びの組み合わせ（play.md の「題材ごとの組み合わせ」と同じ）
+  var AXES = [
+    ["shape", "形", [["sharp", "角ばる"], ["soft", "標準"], ["round", "丸い"]]],
+    ["surface", "面", [["ledger", "台帳"], ["card", "カード"], ["paper", "帳面"]]],
+    ["select", "選択", [["ink", "墨で塗る"], ["accent", "操作色"], ["outline", "枠"]]],
+    ["heading", "見出し", [["rule", "下線"], ["band", "帯"], ["large", "大きく"], ["stamp", "印"]]],
+    ["display", "題字", [["gothic", "ゴシック"], ["maru", "丸ゴ"], ["mincho", "明朝"], ["pixel", "ドット"]]],
+    ["hud", "情景の上", [["glass", "すりガラス"], ["solid", "不透明"]]],
+    ["density", "密度", [["cozy", "標準"], ["compact", "詰める"]]],
+    ["motion", "動き", [["calm", "落ち着き"], ["lively", "はずむ"]]]
+  ];
+  var RECIPES = {
+    gelande: { shape: "soft", surface: "ledger", select: "ink", heading: "rule", display: "gothic", hud: "glass", density: "cozy", motion: "calm" },
+    clinic: { shape: "round", surface: "card", select: "accent", heading: "large", display: "maru", hud: "solid", density: "cozy", motion: "calm" },
+    tsucho: { shape: "sharp", surface: "paper", select: "outline", heading: "stamp", display: "mincho", hud: "solid", density: "compact", motion: "calm" }
+  };
+  var play = {};
+  function setPlay(r) {
+    play = Object.assign({}, r);
+    AXES.forEach(function (a) { document.documentElement.setAttribute("data-kg1-" + a[0], play[a[0]]); });
+    var box = $("playAxes"); if (!box) return;
+    box.innerHTML = AXES.map(function (a) {
+      return '<div><div class="t-label kg1-muted" style="margin-bottom:4px">' + a[1] + '</div><div class="kg1-seg is-wide" role="radiogroup" aria-label="' + a[1] + '" data-ax="' + a[0] + '">' + a[2].map(function (o) { return '<button role="radio" aria-checked="' + (play[a[0]] === o[0]) + '" data-v="' + o[0] + '">' + o[1] + "</button>"; }).join("") + "</div></div>";
+    }).join("");
+    [].forEach.call(box.querySelectorAll("[data-ax] button"), function (b) { b.onclick = function () { var ax = b.parentNode.dataset.ax; play[ax] = b.dataset.v; setPlay(play); }; });
+  }
   function sig(s) { return s; }
 
   function render() {
     var d = D[subj];
     document.documentElement.setAttribute("data-kg1", subj);
+    if (!render.keep) setPlay(RECIPES[subj]);
     $("mark").textContent = d.mark; $("name").textContent = d.name;
     $("sub").innerHTML = d.sub.join('<span class="kg1-vs"></span>');
     $("stats").innerHTML = d.stats.map(function (s) {
@@ -236,6 +274,8 @@
   KG1.seg($("speed"));
   $("bigBtn").onclick = function () { var v = $("viewer"), on = !v.classList.contains("is-big"); v.classList.toggle("is-big", on); this.setAttribute("aria-pressed", String(on)); this.textContent = on ? "閉じる" : "拡大"; };
   document.addEventListener("keydown", function (e) { if (e.key === "Escape" && $("viewer").classList.contains("is-big")) $("bigBtn").click(); });
+  $("playOpen").onclick = function () { setPlay(play); KG1.sheet($("playOv"), true); };
+  $("playClose").onclick = function () { KG1.sheet($("playOv"), false); };
   $("menuBtn").onclick = function () { KG1.toast("メニューは見本では開かない"); };
   render();
 })();

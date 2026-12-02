@@ -222,9 +222,40 @@ C["StartScreen"] = ("開始 / Start", 300, "題名・稜線・選んだ条件の
  <button class="kg1-btn is-primary is-wide">開業準備にとりかかる</button>
 </div>''')
 
+C["PlayAxes"] = ("遊び / Play", 420, "同じ部品を題材ごとの遊びで組んだ見本", '''<style>.pa{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}.pa-col{min-width:0}@media(max-width:760px){.pa{grid-template-columns:1fr}}</style>
+<div class="pa">
+<div class="pa-col" data-kg1-shape="soft" data-kg1-surface="ledger" data-kg1-select="ink" data-kg1-heading="rule" data-kg1-display="gothic" data-kg1-density="cozy">
+ <div class="t-label kg1-muted" style="margin-bottom:8px">ゲレンデ：soft・台帳・墨・下線・ゴシック</div>
+ <div class="kg1-titlebar"><div class="kg1-mark" aria-hidden="true">雪</div><div class="kg1-names"><div class="kg1-name">白嶺スノーパーク</div></div></div>
+ <h3 class="kg1-h">今日のひと手<span class="aside">1 件</span></h3>
+ <div class="kg1-todo"><div class="td"><span>積雪が 20 cm を切りそう</span><button class="kg1-btn is-sig">造雪する</button></div></div>
+ <div class="kg1-seg" style="margin-top:10px"><button aria-pressed="true">×1</button><button aria-pressed="false">×2</button><button aria-pressed="false">×4</button></div>
+ <table class="kg1-ledger" style="margin-top:10px"><tbody><tr><td>リフト券</td><td>2,140</td></tr><tr class="is-total"><td>合計</td><td class="is-pos">＋860</td></tr></tbody></table>
+ <div style="margin-top:10px"><button class="kg1-btn is-primary">増強する</button></div>
+</div>
+<div class="pa-col" data-kg1-shape="round" data-kg1-surface="card" data-kg1-select="accent" data-kg1-heading="large" data-kg1-display="maru" data-kg1-density="cozy">
+ <div class="t-label kg1-muted" style="margin-bottom:8px">診療（見本）：丸い・カード・操作色・大きく・丸ゴ</div>
+ <div class="kg1-titlebar"><div class="kg1-mark" aria-hidden="true">診</div><div class="kg1-names"><div class="kg1-name">佐藤 健一（52）</div></div></div>
+ <h3 class="kg1-h">今日のひと手<span class="aside">1 件</span></h3>
+ <div class="kg1-todo"><div class="td"><span>朝食前の血糖測定がまだ</span><button class="kg1-btn is-sig">測る</button></div></div>
+ <div class="kg1-seg" style="margin-top:10px"><button aria-pressed="true">×1</button><button aria-pressed="false">×2</button><button aria-pressed="false">×4</button></div>
+ <table class="kg1-ledger" style="margin-top:10px"><tbody><tr><td>検査</td><td>6,200</td></tr><tr class="is-total"><td>合計</td><td class="is-pos">42,000</td></tr></tbody></table>
+ <div style="margin-top:10px"><button class="kg1-btn is-primary">相談する</button></div>
+</div>
+<div class="pa-col" data-kg1-shape="sharp" data-kg1-surface="paper" data-kg1-select="outline" data-kg1-heading="stamp" data-kg1-display="mincho" data-kg1-density="compact">
+ <div class="t-label kg1-muted" style="margin-bottom:8px">通帳（見本）：角ばる・帳面・枠・印・明朝</div>
+ <div class="kg1-titlebar"><div class="kg1-mark" aria-hidden="true">通</div><div class="kg1-names"><div class="kg1-name">田中 葵の通帳</div></div></div>
+ <h3 class="kg1-h">今日のひと手<span class="aside">1 件</span></h3>
+ <div class="kg1-todo"><div class="td"><span>住民税の通知が届いた</span><button class="kg1-btn is-sig">確認する</button></div></div>
+ <div class="kg1-seg" style="margin-top:10px"><button aria-pressed="true">×1</button><button aria-pressed="false">×2</button><button aria-pressed="false">×4</button></div>
+ <table class="kg1-ledger" style="margin-top:10px"><tbody><tr><td>給与</td><td>147.6</td></tr><tr class="is-total"><td>合計</td><td class="is-pos">＋14.0</td></tr></tbody></table>
+ <div style="margin-top:10px"><button class="kg1-btn is-primary">決める</button></div>
+</div>
+</div>''')
+
 PRE = '''<!-- @dsCard group="{g}" height={h} subtitle="{s}" -->
 <!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=Zen+Maru+Gothic:wght@500;700;900&family=Shippori+Mincho+B1:wght@600;800&family=DotGothic16&display=swap">
 <script>/* 単体で開いたとき（GitHub Pages）だけ、トークンと部品の CSS・道具を読み込む */
 (function(){{var r=getComputedStyle(document.documentElement);if(!r.getPropertyValue("--control-line").trim()){{["../../tokens.css","../bundle.css"].forEach(function(h){{var l=document.createElement("link");l.rel="stylesheet";l.href=h;document.head.appendChild(l);}});}}
 var u=new URLSearchParams(location.search).get("theme");if(u)document.documentElement.setAttribute("data-theme",u);}})();</script>
@@ -258,7 +289,7 @@ def main():
 CATALOG = '''<!doctype html>
 <html lang="ja" data-theme="gelande-light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>KG1 部品カタログ</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=Zen+Maru+Gothic:wght@500;700;900&family=Shippori+Mincho+B1:wght@600;800&family=DotGothic16&display=swap">
 <link rel="stylesheet" href="tokens.css"><link rel="stylesheet" href="components/bundle.css">
 <style>
 body{margin:0}
@@ -281,7 +312,9 @@ body{margin:0}
 <div class="cat-wrap"><nav class="cat-toc" aria-label="部品">%%TOC%%</nav><main>%%BODY%%</main></div>
 <script>
 var s="gelande",m=(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");
+var RECIPES={gelande:{shape:"soft",surface:"ledger",select:"ink",heading:"rule",display:"gothic",hud:"glass",density:"cozy",motion:"calm"},clinic:{shape:"round",surface:"card",select:"accent",heading:"large",display:"maru",hud:"solid",density:"cozy",motion:"calm"},tsucho:{shape:"sharp",surface:"paper",select:"outline",heading:"stamp",display:"mincho",hud:"solid",density:"compact",motion:"calm"}};
 function ap(){document.documentElement.setAttribute("data-theme",s+"-"+m);
+var r=RECIPES[s];Object.keys(r).forEach(function(k){document.querySelector("main").setAttribute("data-kg1-"+k,r[k])});
 document.querySelectorAll("#th button").forEach(function(b){b.setAttribute("aria-checked",String(b.dataset.s===s))});
 document.querySelectorAll("#md button").forEach(function(b){b.setAttribute("aria-checked",String(b.dataset.m===m))});}
 document.querySelectorAll("#th button").forEach(function(b){b.onclick=function(){s=b.dataset.s;ap()}});

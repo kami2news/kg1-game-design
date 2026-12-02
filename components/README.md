@@ -1,6 +1,12 @@
 # 部品 / Components
 
-KG1 の部品は 27 個。スタイルは `bundle.css`、道具は `bundle.js`（`window.KG1`）。まとめて見るときは `../catalog.html`。
+KG1 の部品は 28 個。スタイルは `bundle.css`、道具は `bundle.js`（`window.KG1`）。まとめて見るときは `../catalog.html`。
+
+## 遊び / Play
+
+| 部品 | 中身 |
+|---|---|
+| [PlayAxes](PlayAxes/README.md) | 遊びの見本。同じ部品（上部・見出し・今日のひと手・セグメント・収支表・主ボタン）を、題材ごとの遊びの組み合わせで並べて組んだもの。 |
 
 ## 操作 / Actions
 

@@ -3,6 +3,8 @@
 import pathlib
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 R = {
+"PlayAxes": ("遊びの見本。同じ部品（上部・見出し・今日のひと手・セグメント・収支表・主ボタン）を、題材ごとの遊びの組み合わせで並べて組んだもの。", "部品の外側の要素（多くは `<html>`）に `data-kg1-shape`・`data-kg1-surface`・`data-kg1-select`・`data-kg1-heading`・`data-kg1-display`・`data-kg1-hud`・`data-kg1-density`・`data-kg1-motion` を付ける。中の部品の HTML は変えない。",
+ ["遊びの軸と選べる値は `play.md`。", "どの組み合わせでも土台の基準（`accessibility.md`）は変わらない。", "題字の書体を変えても、本文と数字の書体は変えない。", "新しい値を足すときは `gen/a11y_check.py` に通す。"]),
 "Button": ("ボタン。押すと何かが起こる操作に使う。", "`kg1-btn` に、墨で塗る `is-primary`、要対応の `is-sig`、枠なしの `is-quiet`、全幅の `is-wide`、開始の大ボタン `is-cta` を足す。",
  ["1 つの塊に主ボタン（`is-primary`）は 1 つ。", "`is-sig` と `is-cta` は 1 画面に 1 か所（今日やること・開幕する）。", "押せないときは `disabled` にし、理由を文字で書く（「資金が足りない」）。", "言葉は動詞で、結果がわかるように（`content.md`）。", "高さは PC 40px、指で操作する端末では自動で 44px。"]),
 "Segmented": ("セグメント。少ない選択肢から 1 つを選ぶ切り替え（難易度・速さ・表示）。", "`kg1-seg` の中に button を並べ、選んだものに `aria-pressed=\"true\"`（または radiogroup の `aria-checked`）。幅いっぱいは `is-wide`。",
@@ -58,7 +60,7 @@ R = {
 "StartScreen": ("開始画面。題名・説明・選んだ条件のまとめ・始めるボタン。", "`kg1-start` の 2 列（左 `.side`、右 `.main`）。まとめは `kg1-karte`。題名は `t-title`、上に題材の線（稜線など）`.ridge`。",
  ["題名の上の線は題材を表す細い線 1 本だけ（山なら稜線）。", "難易度の下に、何が変わるかを必ず書く。", "始めるボタンは左の列の下に固定する（PC）。", "詳しくは `layout.md`。"]),
 }
-GROUP_ORDER = ["操作 / Actions","移動 / Navigation","上部 / Header","情景 / Scene","数字 / Data","パネル / Panel","対話 / Dialogs","開始 / Start"]
+GROUP_ORDER = ["遊び / Play","操作 / Actions","移動 / Navigation","上部 / Header","情景 / Scene","数字 / Data","パネル / Panel","対話 / Dialogs","開始 / Start"]
 import importlib.util, sys
 sys.path.insert(0, str(ROOT / "gen"))
 from units import fix_markdown  # 数と単位の間をあける（G11）
